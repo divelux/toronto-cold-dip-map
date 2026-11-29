@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toronto Cold Dip Map: beach water results and City pools with a sauna</title>
+<meta name="description" content="Toronto's 10 supervised beaches with the latest E. coli results and lake temperatures, plus City recreation centres with an indoor pool or a sauna and their latest SwimSafe inspection. Built on City of Toronto Open Data.">
+<link rel="canonical" href="https://divelux.github.io/toronto-cold-dip-map/">
+<meta name="theme-color" content="#f6f3ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toronto Cold Dip Map">
+<meta property="og:description" content="Beach water results, lake temperatures and City pools with a sauna, from City of Toronto Open Data.">
+<meta property="og:url" content="https://divelux.github.io/toronto-cold-dip-map/">
+<meta property="og:image" content="https://divelux.github.io/toronto-cold-dip-map/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the Toronto waterfront with beach markers and recreation centres">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Toronto Cold Dip Map",
+  "url": "https://divelux.github.io/toronto-cold-dip-map/",
+  "description": "A map of Toronto's supervised beaches with the latest E. coli results and typical lake temperatures, and of City recreation centres with an indoor pool or a sauna, with their latest SwimSafe inspection. Data from the City of Toronto Open Data portal.",
+  "applicationCategory": "ReferenceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "license": "https://opensource.org/licenses/MIT",
+  "isBasedOn": [
+    { "@type": "Dataset", "name": "Toronto Beaches Water Quality", "url": "https://open.toronto.ca/dataset/toronto-beaches-water-quality/" },
+    { "@type": "Dataset", "name": "Toronto Beaches Observations", "url": "https://open.toronto.ca/dataset/toronto-beaches-observations/" },
+    { "@type": "Dataset", "name": "SwimSafe", "url": "https://open.toronto.ca/dataset/swimsafe/" },
+    { "@type": "Dataset", "name": "Registered Programs and Drop In Courses Offering", "url": "https://open.toronto.ca/dataset/registered-programs-and-drop-in-courses-offering/" },
+    { "@type": "Dataset", "name": "Parks and Recreation Facilities", "url": "https://open.toronto.ca/dataset/parks-and-recreation-facilities/" }
+  ],
+  "author": { "@type": "Organization", "name": "DIVELUX", "url": "https://diveluxsaunahat.com/pages/sauna-tools" }
+}
+</script>
+</head>
+<body class="dvx">
+<a class="dvx-skip" href="#beaches-h">Skip to the beach list</a>
+
+<main>
+  <div class="dvx-wrap dvx-hero">
+    <p class="dvx-kicker">City of Toronto Open Data</p>
+    <h1>Toronto Cold Dip Map</h1>
+    <p class="dvx-lead">Before a dip in Lake Ontario: the latest E. coli results for Toronto's ten supervised beaches, what the lake temperature usually is month by month, and the City recreation centres where you can warm up in an indoor pool or a sauna.</p>
+  </div>
+
+  <div class="dvx-wrap">
+    <p class="cdm-warn" role="note"><strong>Check current advisories. This is not safety advice.</strong> Results come from water sampled a day or more earlier and say nothing about the water right now. The City tests these beaches only in summer. Always follow posted signs and Toronto Public Health; for today's swim status see the City's <a href="https://www.toronto.ca/community-people/health-wellness-care/health-inspections-monitoring/swimsafe/beach-water-quality/">Beach Water Quality page</a>.</p>
+  </div>
+
+  <div class="dvx-wrap cdm-tool" id="map-tool">
+    <div class="cdm-bar">
+      <p class="cdm-status" role="status" aria-live="polite" data-o="status">Loading data from the City of Toronto Open Data portal…</p>
+      <fieldset class="cdm-layers">
+        <legend class="dvx-sr">Show on the map</legend>
+        <label class="cdm-tog"><input type="checkbox" data-layer="beaches" checked><span><i class="cdm-k cdm-k--beach" aria-hidden="true"></i>Beaches</span></label>
+        <label class="cdm-tog"><input type="checkbox" data-layer="sauna" checked><span><i class="cdm-k cdm-k--sauna" aria-hidden="true"></i>Centres with a sauna</span></label>
+        <label class="cdm-tog"><input type="checkbox" data-layer="pool" checked><span><i class="cdm-k cdm-k--pool" aria-hidden="true"></i>Indoor pool only</span></label>
+      </fieldset>
+    </div>
+
+    <section class="cdm-mapbox" aria-labelledby="map-h">
+      <h2 class="dvx-sr" id="map-h">Map</h2>
+      <div class="cdm-map" id="cdm-map" role="region" aria-label="Map of beaches and recreation centres. The lists below the map have the same places."><p class="cdm-noscript">The map needs JavaScript. The data is linked at the bottom of the page.</p></div>
+      <div class="cdm-legend" aria-label="Beach marker colours">
+        <span class="cdm-legend-t">Beach colour: daily geometric mean of the last result, E. coli per 100 mL</span>
+        <span><i class="cdm-sw cdm-b1" aria-hidden="true"></i>under 100</span>
+        <span><i class="cdm-sw cdm-b2" aria-hidden="true"></i>100 to 199</span>
+        <span><i class="cdm-sw cdm-b3" aria-hidden="true"></i>200 or more</span>
+        <span><i class="cdm-sw cdm-b0" aria-hidden="true"></i>no result</span>
+      </div>
+      <p class="dvx-hint">Colours only group the numbers. They are not the City's swim status: Toronto Public Health decides when a beach is posted as unsafe.</p>
+    </section>
+
+    <section class="cdm-season" aria-labelledby="season-h">
+      <h2 class="dvx-h" id="season-h">How cold is the lake?</h2>
+      <p class="cdm-season-sub" data-o="seasonsub">Median water temperature measured by City staff at each beach, by month.</p>
+      <div class="dvx-scroll"><table class="cdm-temps" data-o="temps"></table></div>
+    </section>
+
+    <section class="cdm-listbox" aria-labelledby="beaches-h">
+      <h2 class="dvx-h" id="beaches-h" tabindex="-1">The beaches</h2>
+      <p class="cdm-intro" data-o="beachintro"></p>
+      <ol class="cdm-cards" data-o="beaches"></ol>
+    </section>
+
+    <section class="cdm-listbox" aria-labelledby="centres-h">
+      <div class="cdm-listhead">
+        <h2 class="dvx-h" id="centres-h" tabindex="-1">Warm up: City pools and saunas</h2>
+        <label class="dvx-check"><input type="checkbox" data-a="saunaonly"> Only centres with a sauna</label>
+      </div>
+      <p class="cdm-intro">City-run recreation centres with an indoor pool or a sauna, with the latest Toronto Public Health SwimSafe inspection we could match to each one. Hours and drop-in swims are on each centre's City page.</p>
+      <ol class="cdm-cards cdm-cards--c" data-o="centres"></ol>
+    </section>
+  </div>
+
+  <section class="dvx-wrap dvx-method" aria-labelledby="method-h">
+    <h2 class="dvx-h" id="method-h">About the data</h2>
+    <p>Everything on this map comes from the <a href="https://open.toronto.ca/">City of Toronto Open Data portal</a>. When the page opens it asks the portal's CKAN API for the newest records. If the portal cannot be reached, the page uses the copy saved with it and says so at the top of the map.</p>
+    <ul class="dvx-plain" data-o="sources"></ul>
+    <h3>How the numbers are worked out</h3>
+    <ul class="dvx-plain">
+      <li><strong>Beach result.</strong> The City samples several points along each beach. For each day we take the geometric mean of that day's E. coli counts across the points, the usual way to summarise bacteria counts. Values of 10 are the lowest the dataset reports.</li>
+      <li><strong>Season numbers</strong> count the days of the latest season with a result. They describe the past and do not predict a swim.</li>
+      <li><strong>Lake temperature</strong> is the median of the daily water temperatures recorded by City staff at that beach, all years in the dataset, by month. Months with fewer than 20 readings are left out. The City only records from mid May to mid September, so there are no winter numbers: in winter the water is colder than the May figure.</li>
+      <li><strong>Pools and saunas</strong> are the "Indoor Pool" and "Sauna" facilities in the City's recreation programs data, placed with the Parks and Recreation Facilities dataset. SwimSafe inspections are matched by street address, or by a SwimSafe pool within 130 m whose name shares a word with the centre. A centre with no match is shown without an inspection. SwimSafe covers pools and hot tubs (spas), not saunas.</li>
+    </ul>
+    <h3>Cold water</h3>
+    <p>Lake Ontario stays cold for most of the year. If you dip, go with someone, stay close to shore, keep it short and have warm, dry clothes ready. None of this page is medical or safety advice; if you have a heart condition or other health concern, talk to your doctor first.</p>
+    <h3>Map tiles and privacy</h3>
+    <p>The street map comes from the OpenStreetMap Foundation's tile servers, and the data from the City of Toronto's portal, so your browser contacts both and they see your IP address, as with any website (see the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OSMF privacy policy</a>). The page has no tracking and no cookies.</p>
+    <p class="dvx-callout"><strong>Licence.</strong> Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>. This map is an independent project and is not made or endorsed by the City of Toronto. The code is open source under the MIT License: <a href="https://github.com/divelux/toronto-cold-dip-map">github.com/divelux/toronto-cold-dip-map</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Map library: <a href="https://leafletjs.com">Leaflet</a>, BSD 2-Clause.</p>
+  </section>
+</main>
+
+<footer class="dvx-foot">
+  <div class="dvx-wrap">
+    <p><a href="https://diveluxsaunahat.com/pages/sauna-tools">Made by DIVELUX</a></p>
+    <p>Toronto Cold Dip Map, © 2026 DIVELUX Inc., MIT License. Data: City of Toronto, Open Government Licence – Toronto. Map data © OpenStreetMap contributors.</p>
+  </div>
+</footer>
+
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
